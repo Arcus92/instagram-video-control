@@ -90,4 +90,23 @@ describe('keyboard shortcuts', () => {
         press('Escape');
         expect(document.querySelector('.ivc-fill')).toBeNull();
     });
+
+    test('arrows move the filled window to the next video and back', async () => {
+        history.replaceState(null, '', '/');
+        const filled = () => document.querySelector('.ivc-fill');
+        const settle = () => new Promise((resolve) => setTimeout(resolve));
+        press('f');
+        expect(filled()).toBe(first.root);
+
+        press('ArrowDown');
+        await settle();
+        expect(filled()).toBe(second.root);
+        expect(first.root.hasAttribute('popover')).toBe(false);
+
+        press('ArrowUp');
+        await settle();
+        expect(filled()).toBe(first.root);
+
+        press('Escape');
+    });
 });
