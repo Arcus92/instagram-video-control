@@ -17,6 +17,7 @@ export class VolumeBar extends VideoControllerSlider {
 
     override onValueChange(value: number): void {
         if (!this.videoElement) return;
+        this.videoPlayer?.setUserChangedAudio();
         this.videoElement.volume = value;
         this.videoElement.muted = this.videoElement.volume <= 0;
     }

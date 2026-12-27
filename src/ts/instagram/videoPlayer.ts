@@ -347,6 +347,19 @@ export class VideoPlayer {
         this.userInteractedWithVideo = true;
     }
 
+    // When did the user last use the audio controls?
+    private userChangedAudioAt: number = 0;
+
+    // Must be called before the controls change the volume or mute state.
+    public setUserChangedAudio() {
+        this.userChangedAudioAt = Date.now();
+    }
+
+    // Is a volume change right now caused by the user?
+    public isAudioChangedByUser(): boolean {
+        return Date.now() - this.userChangedAudioAt < 500;
+    }
+
     // Creates the video controls.
     private createVideoControl() {
         switch (Settings.shared.videoControlMode) {

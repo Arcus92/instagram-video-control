@@ -18,6 +18,7 @@ export class MuteButton extends VideoControllerButton {
 
     override onClick() {
         if (!this.videoElement) return;
+        this.videoPlayer?.setUserChangedAudio();
         this.videoElement.muted = !this.videoElement.muted;
 
         // Fallback when volume is still set to zero
