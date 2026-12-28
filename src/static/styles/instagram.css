@@ -167,3 +167,18 @@
 .ivc-control-dropdown li:hover {
     background: rgba(255, 255, 255, 0.2);
 }
+
+/* A player which fills the browser window (F key). */
+.ivc-fill {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #000 !important;
+    pointer-events: auto !important;
+}

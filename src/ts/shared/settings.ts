@@ -10,6 +10,7 @@ import StorageChangeBrowser = browser.storage.StorageChange;
 export interface SettingsData {
     videoControlMode: VideoControlMode;
     lastPlaybackVolume: number;
+    lastPlaybackMuted: boolean | null;
     lastPlaybackSpeed: number;
     autoplayMode: VideoAutoplayMode;
     showTimeCodeText: boolean;
@@ -32,6 +33,7 @@ export class Settings implements SettingsData {
     public data: SettingsData = {
         videoControlMode: VideoControlMode.custom,
         lastPlaybackVolume: 0.0,
+        lastPlaybackMuted: null,
         lastPlaybackSpeed: 1.0,
         autoplayMode: VideoAutoplayMode.muted,
         showTimeCodeText: true,
@@ -63,6 +65,17 @@ export class Settings implements SettingsData {
         this.data.lastPlaybackVolume = value;
 
         this.onChange('lastPlaybackVolume');
+    }
+
+    // Did the user mute the last playback? `null` until the user made a choice.
+    public get lastPlaybackMuted(): boolean | null {
+        return this.data.lastPlaybackMuted;
+    }
+    public set lastPlaybackMuted(value: boolean | null) {
+        if (this.data.lastPlaybackMuted === value) return;
+        this.data.lastPlaybackMuted = value;
+
+        this.onChange('lastPlaybackMuted');
     }
 
     // The last playback speed.
@@ -248,6 +261,9 @@ export class Settings implements SettingsData {
         }
         if (typeof data.lastPlaybackVolume === 'number') {
             this.lastPlaybackVolume = data.lastPlaybackVolume;
+        }
+        if (typeof data.lastPlaybackMuted === 'boolean') {
+            this.lastPlaybackMuted = data.lastPlaybackMuted;
         }
         if (typeof data.lastPlaybackSpeed === 'number') {
             this.lastPlaybackSpeed = data.lastPlaybackSpeed;

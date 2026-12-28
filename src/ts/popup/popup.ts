@@ -252,8 +252,13 @@ export class Popup {
             // Build in variables.
             case '__name__':
                 return Browser.getManifest().name;
-            case '__version__':
-                return Browser.getManifest().version;
+            case '__version__': {
+                const manifest = Browser.getManifest() as {
+                    version: string;
+                    version_name?: string;
+                };
+                return manifest.version_name ?? manifest.version;
+            }
 
             // Try to translate other locales.
             default:
